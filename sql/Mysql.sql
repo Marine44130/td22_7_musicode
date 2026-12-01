@@ -1,0 +1,82 @@
+CREATE TABLE UTILISATEUR(
+   IdUser INT,
+   Pseudo VARCHAR(50) NOT NULL,
+   Email VARCHAR(50) NOT NULL,
+   Mdp VARCHAR(50) NOT NULL,
+   PRIMARY KEY(IdUser),
+   UNIQUE(Email)
+);
+
+CREATE TABLE MUSIQUE(
+   IdMusic INT,
+   Titre VARCHAR(100) NOT NULL,
+   Auteur VARCHAR(100) NOT NULL,
+   Duree INT NOT NULL,
+   PRIMARY KEY(IdMusic)
+);
+
+CREATE TABLE ALBUM(
+   IdAlbum INT,
+   Nom VARCHAR(100) NOT NULL,
+   Auteur VARCHAR(100) NOT NULL,
+   PRIMARY KEY(IdAlbum)
+);
+
+CREATE TABLE CATALOGUE(
+   IdCatalogue INT,
+   Nom VARCHAR(100) NOT NULL,
+   PRIMARY KEY(IdCatalogue),
+   UNIQUE(Nom)
+);
+
+CREATE TABLE COLLECTION(
+   IdCollection INT,
+   IdUser INT NOT NULL,
+   PRIMARY KEY(IdCollection),
+   UNIQUE(IdUser),
+   FOREIGN KEY(IdUser) REFERENCES UTILISATEUR(IdUser)
+);
+
+CREATE TABLE NOTE(
+   IdNote INT,
+   Date_ DATE NOT NULL,
+   Valeur INT NOT NULL,
+   IdUser INT NOT NULL,
+   IdMusic INT NOT NULL,
+   PRIMARY KEY(IdNote),
+   FOREIGN KEY(IdUser) REFERENCES UTILISATEUR(IdUser),
+   FOREIGN KEY(IdMusic) REFERENCES MUSIQUE(IdMusic)
+);
+
+CREATE TABLE CONSERVER(
+   IdMusic INT,
+   IdCollection INT,
+   PRIMARY KEY(IdMusic, IdCollection),
+   FOREIGN KEY(IdMusic) REFERENCES MUSIQUE(IdMusic),
+   FOREIGN KEY(IdCollection) REFERENCES COLLECTION(IdCollection)
+);
+
+CREATE TABLE REPERTORIER(
+   IdMusic INT,
+   IdCatalogue INT,
+   PRIMARY KEY(IdMusic, IdCatalogue),
+   FOREIGN KEY(IdMusic) REFERENCES MUSIQUE(IdMusic),
+   FOREIGN KEY(IdCatalogue) REFERENCES CATALOGUE(IdCatalogue)
+);
+
+CREATE TABLE RASSEMBLER(
+   IdMusic INT,
+   IdAlbum INT,
+   PRIMARY KEY(IdMusic, IdAlbum),
+   FOREIGN KEY(IdMusic) REFERENCES MUSIQUE(IdMusic),
+   FOREIGN KEY(IdAlbum) REFERENCES ALBUM(IdAlbum)
+);
+
+CREATE TABLE REFERENCER(
+   IdAlbum INT,
+   IdCatalogue INT,
+   PRIMARY KEY(IdAlbum, IdCatalogue),
+   FOREIGN KEY(IdAlbum) REFERENCES ALBUM(IdAlbum),
+   FOREIGN KEY(IdCatalogue) REFERENCES CATALOGUE(IdCatalogue)
+);
+

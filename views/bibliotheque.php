@@ -1,3 +1,4 @@
+<?php requires _once 'views/contenu.php'; ?>
 <link rel="stylesheet" href="style.css">
 <section class="flex flex-col gap-4" id="card-library">
         <h2 class="border-b border-slate-200 pb-2 text-xl font-semibold">Carte bibliothèque</h2>

@@ -6,10 +6,10 @@ public function trouverMdpParLogin(string $email)
         $sql = 'SELECT IdUser, Pseudo, Email, Mdp
                 FROM UTILISATEUR
                 WHERE Email = :email';
-        $stmt = $bdd->prepare($sql);
-        $stmt->bindParam(':email', $email, PDO::PARAM_STR);
-        $stmt->execute();
+        $user_query = $bdd->prepare($sql);
+        $user_query_return = $user_query -> execute([':email'=> $email]);
 
-        $mdp = $stmt->fetch(PDO::FETCH_ASSOC);
+        $mdp = $user_query_return->fetchColumn();
         return $mdp;
     }
+

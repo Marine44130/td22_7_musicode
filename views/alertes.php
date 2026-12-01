@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="style.css">
 <section class="flex flex-col gap-4" id="alerts">
         <h2 class="border-b border-slate-200 pb-2 text-xl font-semibold">Alertes (messages flash)</h2>
         <div class="flex flex-col gap-2 rounded-lg border border-dashed border-slate-300 p-6">

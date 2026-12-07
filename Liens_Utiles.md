@@ -19,4 +19,4 @@ Ne remplis pas la partie proxy, fais Suivant → Install
 
 vérifier avec : composer -V 
 
-![alt text](image.png)
+![alt text](composer_explain.png)

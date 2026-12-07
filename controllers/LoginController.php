@@ -30,3 +30,5 @@ public function seDeconnecter()
         $_SESSION = [];
         session_destroy();
     }
+
+public 

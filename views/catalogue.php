@@ -16,3 +16,16 @@
     </style>
 </head>
 <body class="flex min-h-screen flex-col bg-slate-50 font-sans text-sm text-slate-900 antialiased">
+
+<header>
+
+</header>
+
+<main class="mx-auto w-full max-w-[1120px] flex-1 px-4 py-8">
+</main>
+
+<footer>
+</footer>
+
+</body>
+</html>

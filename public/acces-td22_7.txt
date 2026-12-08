@@ -1,9 +1,0 @@
-URL du site : https://td22-7-musicode-2026.78-232-40-68.sslip.io
-Serveur FTPS : ftp.78-232-40-68.sslip.io
-Port : 21
-Utilisateur FTP : td22_7
-Mot de passe FTP : lutu6xdBa5609bW2qnAu
-Base de données : td22_7
-Utilisateur BDD : td22_7
-Mot de passe BDD : uAwfshB6SwsPBXro0nzAQpIa
-phpMyAdmin : https://pma.78-232-40-68.sslip.io

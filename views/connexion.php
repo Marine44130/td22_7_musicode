@@ -21,7 +21,7 @@
         <section class="flex flex-col gap-4" id="header">
         
 
-        <p class="font-mono text-xs text-slate-500">Visiteur</p>
+       
         <div class="overflow-hidden rounded-lg border border-dashed border-slate-300">
             <header class="bg-linear-to-r from-sky-300 to-indigo-400 py-4 drop-shadow-sm">
                 <div class="mx-auto flex max-w-[1152px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4">

@@ -1,3 +1,3 @@
 <?php
-echo "Bonjour, le monde  ghngng =) !";
+rediriger('/login');
 ?>

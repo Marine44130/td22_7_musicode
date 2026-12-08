@@ -72,7 +72,7 @@
 
                     <button type="submit"
                             class="h-[42px] cursor-pointer rounded-lg bg-sky-600 px-4 py-2 font-medium text-white hover:bg-sky-700">
-                        S'inscrire
+                        S'inscrire 
                     </button>
                 </div>
             </form>

@@ -43,32 +43,42 @@
 <main class="mx-auto w-full max-w-[1120px] flex-1 px-4 py-8">
     <section class="flex flex-col gap-4" id="fields">
         <div class="rounded-lg border border-dashed border-slate-300 p-6">
-            <div class="flex max-w-[446px] flex-col gap-5">
-                <div class="flex flex-col gap-2">
-                    <label for="demo-name" class="text-[13.6px] text-slate-700"> <?php echo $pseudo ?></label>
-                    <input type="text" id="demo-name" value="Guillaume MARCEL"
-                           class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
-                </div>
+            <form method="post" action="">
+                <div class="flex max-w-[446px] flex-col gap-5">
+                    <div class="flex flex-col gap-2">
+                        <label for="demo-name" class="text-[13.6px] text-slate-700">Pseudo</label>
+                        <input type="text" id="demo-name" name="pseudo"
+                               value="<?= htmlspecialchars($pseudo ?? ($_POST['pseudo'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                               class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                    </div>
 
-                <div class="flex flex-col gap-2">
-                    <label for="demo-email" class="text-[13.6px] text-slate-700"> <?php echo $email ?> </label>
-                    <input type="email" id="demo-email" value="alice@" aria-invalid="true" aria-describedby="demo-email-error"
-                           class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
-                </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="demo-email" class="text-[13.6px] text-slate-700">Adresse e-mail</label>
+                        <input type="email" id="demo-email" name="email"
+                               value="<?= htmlspecialchars($email ?? ($_POST['email'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                               class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                    </div>
 
-                <div class="flex flex-col gap-2">
-                    <label for="demo-password" class="text-[13.6px] text-slate-700"> <?php echo $mdp ?> </label>
-                    <input type="password" id="demo-password" value="alice@" aria-invalid="true" aria-describedby="demo-password-error"
-                           class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
-                </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="demo-password" class="text-[13.6px] text-slate-700">Mot de passe</label>
+                        <input type="password" id="demo-password" name="mdp"
+                                value="<?= htmlspecialchars($mdp ?? ($_POST['mdp'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                               class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                    </div>
 
-                <div class="flex flex-col gap-2">
-                    <label for="demo-password2" class="text-[13.6px] text-slate-700"> <?php echo $mdp ?> </label>
-                    <input type="password" id="demo-password2" value="alice@" aria-invalid="true" aria-describedby="demo-password2-error"
-                           class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
-                </div>
+                    <div class="flex flex-col gap-2">
+                        <label for="demo-password2" class="text-[13.6px] text-slate-700">Confirmation du mot de passe</label>
+                        <input type="password" id="demo-password2" name="confirmation"
+                                value="<?= htmlspecialchars($confirmation ?? ($_POST['confirmation'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
+                               class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
+                    </div>
 
-               
+                    <button type="submit"
+                            class="h-[42px] cursor-pointer rounded-lg bg-sky-600 px-4 py-2 font-medium text-white hover:bg-sky-700">
+                        S'inscrire
+                    </button>
+                </div>
+            </form>
 </div>
     </section>
 </main>

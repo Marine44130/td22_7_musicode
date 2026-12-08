@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><!-- Titre de la page --> · Musicode</title>
+    <title> Page de connexion</title>
     <link rel="icon" href="../public/assets/logo.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,6 +41,7 @@
 </header>
 
 <main class="mx-auto w-full max-w-[1120px] flex-1 px-4 py-8">
+    
     <section class="flex flex-col gap-4" id="panels">
         <div class="rounded-lg border border-dashed border-slate-300 p-6">
             <section class="mx-auto flex w-full max-w-[448px] flex-col gap-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8">

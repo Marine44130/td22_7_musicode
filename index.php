@@ -13,7 +13,7 @@ define('BASE_URL', $base);
 $uri  = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
 $path = '/' . trim(substr($uri, strlen($base)), '/');
 
-$routes = require 'routes.php';
+$routes = require '/config/routes.php';
 
 foreach ($routes as $route => $controller) {
     // "/musics/{id}" devient la regex "#^/musics/(?P<id>\d+)$#"

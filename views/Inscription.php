@@ -40,6 +40,7 @@
     </section>
 </header>
 
+
 <main class="mx-auto w-full max-w-[1120px] flex-1 px-4 py-8">
     <section class="flex flex-col gap-4" id="fields">
         <div class="rounded-lg border border-dashed border-slate-300 p-6">

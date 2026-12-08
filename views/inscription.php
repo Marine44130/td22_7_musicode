@@ -71,11 +71,11 @@
                                class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
                     </div>
 
-                    <button type="submit"
+                    <div id="button">
                             class="h-[42px] cursor-pointer rounded-lg bg-sky-600 px-4 py-2 font-medium text-white hover:bg-sky-700">
                     
                         <?= bouton('/', t("S'inscrire")) ?>
-                    </button>
+</div>
                 </div>
             </form>
 </div>

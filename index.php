@@ -1,3 +1,4 @@
 <?php
-rediriger('/login');
+header('Location: views/connexion.php', true, 301);
+exit;
 ?>

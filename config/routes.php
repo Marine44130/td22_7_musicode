@@ -1,11 +1,25 @@
 <?php
+// "METHODE chemin" => fonction du contrôleur
 return [
-    '/'            => 'controllers/musics.php',
-    '/login'       => 'controllers/login.php',
-    '/logout'      => 'controllers/logout.php',
-    '/register'    => 'controllers/register.php',
-    '/musics'      => 'controllers/musics.php',
-    '/musics/{id}' => 'controllers/music.php',
-    '/library'     => 'controllers/library.php',
-    '/account'     => 'controllers/account.php',
-];
+    'GET /'                 => 'afficherCatalogue',
+    'GET /musics'           => 'afficherCatalogue',
+    'GET /musics/{id}'      => 'afficherFicheMusique',
+    'GET /musics/add'       => 'ajouterMusiqueCatalogue',
+    'POST /musics/add'      => 'ajouterMusiqueCatalogue',
+
+    'GET /login'            => 'seConnecter',
+    'POST /login'           => 'seConnecter',
+    'GET /register'         => 'inscrire',
+    'POST /register'        => 'inscrire',
+    'POST /logout'          => 'seDeconnecter',
+
+    'GET /library'          => 'afficherBibliotheque',
+    'POST /library/add'     => 'ajouterBibliotheque',
+    'POST /library/remove'  => 'retirerBibliotheque',
+    'POST /library/rate'    => 'noterBibliotheque',
+
+    'GET /account'          => 'modifierMonCompte',
+    'POST /account'         => 'modifierMonCompte',
+]; 
+
+php?>

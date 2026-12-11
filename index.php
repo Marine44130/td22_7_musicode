@@ -1,30 +1,44 @@
 <?php
 session_start();
 
-require 'vendor/autoload.php';
-$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
-$dotenv->load();
+require __DIR__ . '/vendor/autoload.php';
+Dotenv\Dotenv::createImmutable(__DIR__)->load();
 
-// Dossier du site : "/MusiCode" sur XAMPP, "" en ligne
-$base = rtrim(str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'])), '/');
-define('BASE_URL', $base);
+// Contrôleurs (fonctions uniquement)
+require_once __DIR__ . '/controllers/helpers.php';
+require_once __DIR__ . '/controllers/MusiqueController.php';
+require_once __DIR__ . '/controllers/LoginController.php';
+require_once __DIR__ . '/controllers/BibliothequeController.php';
+require_once __DIR__ . '/controllers/CompteController.php';
 
-// Chemin demandé, ex : "/musics/3"
-$uri  = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
-$path = '/' . trim(substr($uri, strlen($base)), '/');
 
-$routes = require '/config/routes.php';
 
-foreach ($routes as $route => $controller) {
-    // "/musics/{id}" devient la regex "#^/musics/(?P<id>\d+)$#"
-    $regex = '#^' . preg_replace('#\{(\w+)\}#', '(?P<$1>\d+)', $route) . '$#';
+chargerEnvironnement();
 
-    if (preg_match($regex, $path, $matches)) {
-        $params = $matches;   // $params['id'] disponible dans le contrôleur
-        require $controller;
+// "/MusiCode" en local, "" en ligne : vient du .env
+$base = rtrim($_ENV['BASE_URL'] ?? '', '/');
+
+$uri    = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$path   = '/' . trim(substr($uri, strlen($base)), '/');
+$method = $_SERVER['REQUEST_METHOD'];
+
+$routes = require __DIR__ . '/config/routes.php';
+
+foreach ($routes as $route => $fonction) {
+    [$routeMethod, $routePath] = explode(' ', $route, 2);
+    if ($routeMethod !== $method) continue;
+
+    $regex = '#^' . preg_replace('#\{(\w+)\}#', '(?P<$1>\d+)', $routePath) . '$#';
+
+    if (preg_match($regex, $path, $m)) {
+        // Paramètres nommés seulement (ex : id) passés à la fonction
+        $params = array_filter($m, 'is_string', ARRAY_FILTER_USE_KEY);
+        $fonction(...array_map('intval', array_values($params)));
         exit;
     }
 }
 
 http_response_code(404);
-require 'views/404.php';
+require __DIR__ . '/views/404.php';
+
+php?>

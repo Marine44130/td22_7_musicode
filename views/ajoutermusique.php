@@ -29,11 +29,11 @@
                         <span>Musicode</span>
                     </a>
                     <nav class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Navigation principale">
-                        <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="#" aria-current="page">Catalogue</a>
-                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Ma bibliothèque</a>
-                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Mon compte</a>
-                        <form method="post" action="#">
-                            <button type="button" class="cursor-pointer rounded-sm border border-slate-200 bg-white/60 px-3 py-1 text-[13.6px] leading-5 text-slate-800 shadow-sm hover:bg-white/85">Déconnexion</button>
+                        <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="<?= url('catalogue') ?>" aria-current="page">Catalogue</a>
+                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="<?= url('bibliothèque') ?>">Ma bibliothèque</a>
+                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="<?= url('compte') ?>">Mon compte</a>
+                        <form method="post" action="<?= url('déconnexion') ?>">
+                            <button type="submit" class="cursor-pointer rounded-sm border border-slate-200 bg-white/60 px-3 py-1 text-[13.6px] leading-5 text-slate-800 shadow-sm hover:bg-white/85">Déconnexion</button>
                         </form>
                     </nav>
                 </div>
@@ -45,21 +45,34 @@
 <main class="mx-auto w-full max-w-[1120px] flex-1 px-4 py-8">
     <section class="flex flex-col gap-4" id="music-form">
         <h2 class="border-b border-slate-200 pb-2 text-xl font-semibold">Formulaire ajout musique</h2>
+        
+        <?php if (!empty($erreurs)): ?>
+            <div class="mb-5 max-w-[446px] rounded-lg border border-red-300 bg-red-50 p-4 text-red-700" role="alert">
+                <ul class="list-disc pl-5">
+                    <?php foreach ($erreurs as $erreur): ?>
+                        <li><?= htmlspecialchars($erreur, ENT_QUOTES, 'UTF-8') ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+
         <div class="rounded-lg border border-dashed border-slate-300 p-6">
             <form method="post" action="#" class="flex max-w-[768px] flex-col gap-6 pt-2">
                 <div class="flex flex-col gap-2">
                     <label for="demo-title" class="text-[13.6px] font-medium text-slate-700">Titre </label>
                     <input type="text" id="demo-title"
+                           value="<?= e($titre) ?>
                            class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
                 </div>
                 <div class="flex flex-col gap-2">
                     <label for="demo-artist" class="text-[13.6px] font-medium text-slate-700">Artiste </label>
                     <input type="text" id="demo-artist"
+                            value="<?= e($artiste) ?>"
                            class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
                 </div>
                 <div class="flex flex-col gap-2">
                     <label for="demo-album" class="text-[13.6px] font-medium text-slate-700">Album </label>
                     <input type="text" id="demo-album"
+                            value="<?= e($album) ?>"
                            class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
                 </div>
                 <fieldset>

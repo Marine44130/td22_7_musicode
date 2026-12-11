@@ -24,9 +24,9 @@
             <span>Musicode</span>
         </a>
         <nav class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Navigation principale">
-            <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Catalogue</a>
-            <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Connexion</a>
-            <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="#" aria-current="page">Inscription</a>
+            <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="<?= url('catalogue') ?>">Catalogue</a>
+            <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="<?= url('connexion') ?>">Connexion</a>
+            <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="<?= url('inscription') ?>" aria-current="page">Inscription</a>
         </nav>
     </div>
 </header>

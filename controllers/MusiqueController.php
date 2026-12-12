@@ -18,7 +18,6 @@ function afficherFicheMusique(int $idMusic): void
 {
     $musique = trouverMusique($idMusic);
     if ($musique === false) {
-        http_response_code(404);
         ajouterMessage('erreur', "Cette musique n'existe pas.");
         rediriger('/musics');
     }
@@ -44,38 +43,54 @@ function lireDuree(string $saisie): ?int
     return $secondes > 0 ? $secondes : null;
 }
 
+function lireDureeFormulaire(array $source): ?int
+{
+    if (isset($source['minutes']) || isset($source['seconds'])) {
+        $minutes = lireEntier($source, 'minutes', 0, 999);
+        $secondes = lireEntier($source, 'seconds', 0, 59);
+        if ($minutes === null || $secondes === null) {
+            return null;
+        }
+        $total = $minutes * 60 + $secondes;
+        return $total > 0 ? $total : null;
+    }
+    return lireDuree(trim($source['duree'] ?? ''));
+}
+
 function ajouterMusiqueCatalogue(): void
 {
     exigerConnexion();
 
     $erreurs = [];
     $titre = '';
-    $auteur = '';
-    $duree = '';
+    $artiste = '';
     $album = '';
+    $minutes = 3;
+    $secondes = 0;
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $titre = trim($_POST['titre'] ?? '');
-        $auteur = trim($_POST['auteur'] ?? '');
-        $duree = trim($_POST['duree'] ?? '');
+        $artiste = trim($_POST['artiste'] ?? $_POST['auteur'] ?? '');
         $album = trim($_POST['album'] ?? '');
-        $secondes = lireDuree($duree);
+        $duree = lireDureeFormulaire($_POST);
+        $minutes = (int) ($_POST['minutes'] ?? 0);
+        $secondes = (int) ($_POST['seconds'] ?? 0);
 
         if (!longueurValide($titre, 100)) {
             $erreurs[] = 'Le titre est obligatoire (100 caractères maximum).';
         }
-        if (!longueurValide($auteur, 100)) {
-            $erreurs[] = "L'auteur est obligatoire (100 caractères maximum).";
+        if (!longueurValide($artiste, 100)) {
+            $erreurs[] = "L'artiste est obligatoire (100 caractères maximum).";
         }
-        if ($secondes === null) {
-            $erreurs[] = 'La durée doit être au format mm:ss ou en secondes.';
+        if ($duree === null) {
+            $erreurs[] = 'La durée doit être supérieure à 0 (minutes entre 0 et 999, secondes entre 0 et 59).';
         }
         if (mb_strlen($album) > 100) {
             $erreurs[] = "Le nom de l'album ne doit pas dépasser 100 caractères.";
         }
 
         if (empty($erreurs)) {
-            $idMusic = ajouterMusique($titre, $auteur, $secondes, $album !== '' ? $album : null);
+            $idMusic = ajouterMusique($titre, $artiste, $duree, $album !== '' ? $album : null);
             ajouterMessage('succes', 'La musique a bien été ajoutée au catalogue.');
             rediriger('/musics/' . $idMusic);
         }
@@ -84,8 +99,10 @@ function ajouterMusiqueCatalogue(): void
     afficherVue('ajoutermusique', [
         'erreurs' => $erreurs,
         'titre' => $titre,
-        'auteur' => $auteur,
-        'duree' => $duree,
+        'artiste' => $artiste,
+        'auteur' => $artiste,
         'album' => $album,
+        'minutes' => $minutes,
+        'secondes' => $secondes,
     ]);
 }

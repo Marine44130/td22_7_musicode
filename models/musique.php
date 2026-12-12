@@ -4,7 +4,7 @@ require_once __DIR__ . '/database.php';
 function listerMusiques(): array
 {
     $requete = getDatabaseConnection()->query(
-        'SELECT M.IdMusic, M.Titre, M.Auteur, M.Duree, MIN(A.Nom) AS Album
+        'SELECT M.IdMusic AS id, M.Titre AS titre, M.Auteur AS auteur, M.Duree AS duree, MIN(A.Nom) AS album
          FROM MUSIQUE M
          LEFT JOIN RASSEMBLER R ON R.IdMusic = M.IdMusic
          LEFT JOIN ALBUM A ON A.IdAlbum = R.IdAlbum
@@ -17,7 +17,7 @@ function listerMusiques(): array
 function trouverMusique(int $idMusic): array|false
 {
     $requete = getDatabaseConnection()->prepare(
-        'SELECT M.IdMusic, M.Titre, M.Auteur, M.Duree, MIN(A.Nom) AS Album
+        'SELECT M.IdMusic AS id, M.Titre AS titre, M.Auteur AS auteur, M.Duree AS duree, MIN(A.Nom) AS album
          FROM MUSIQUE M
          LEFT JOIN RASSEMBLER R ON R.IdMusic = M.IdMusic
          LEFT JOIN ALBUM A ON A.IdAlbum = R.IdAlbum

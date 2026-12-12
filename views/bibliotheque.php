@@ -35,6 +35,9 @@
 </header>
 
 <main class="mx-auto w-full max-w-[1120px] flex-1 px-4 py-8">
+    <?php foreach ($messages ?? [] as $message): ?>
+        <p class="mb-4 rounded-lg border px-4 py-3 text-[13.7px] <?= $message['type'] === 'erreur' ? 'border-red-300 bg-red-50 text-red-700' : 'border-emerald-300 bg-emerald-50 text-emerald-700' ?>" role="status"><?= e($message['texte']) ?></p>
+    <?php endforeach; ?>
     <section class="flex flex-col gap-4" id="page-head">
         <div class="flex flex-col gap-1">
             <h1 class="text-[28px] leading-9 font-semibold text-slate-900">Ma bibliothèque</h1>

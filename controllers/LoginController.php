@@ -100,3 +100,4 @@ function seDeconnecter(): void
 
     rediriger('/login');
 }
+

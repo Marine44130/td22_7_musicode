@@ -2,7 +2,7 @@
 session_start();
 
 require __DIR__ . '/vendor/autoload.php';
-Dotenv\Dotenv::createImmutable(__DIR__)->load();
+
 
 // Contrôleurs (fonctions uniquement)
 require_once __DIR__ . '/controllers/helpers.php';
@@ -41,4 +41,3 @@ foreach ($routes as $route => $fonction) {
 http_response_code(404);
 require __DIR__ . '/views/404.php';
 
-php?>

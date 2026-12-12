@@ -22,4 +22,3 @@ return [
     'POST /account'         => 'modifierMonCompte',
 ]; 
 
-php?>

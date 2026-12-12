@@ -20,3 +20,5 @@ Ne remplis pas la partie proxy, fais Suivant → Install
 vérifier avec : composer -V 
 
 ![alt text](composer_explain.png)
+
+le site est sur dans le env: 

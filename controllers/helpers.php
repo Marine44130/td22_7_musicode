@@ -16,8 +16,7 @@ function utilisateurConnecte(): ?array
 
 function rediriger(string $route): never
 {
-    chargerEnvironnement();
-    header('Location: ' . rtrim($_ENV['BASE_URL'] ?? '', '/') . $route);
+    header('Location: ' . url($route)); 
     exit;
 }
 
@@ -71,4 +70,10 @@ function afficherVue(string $vue, array $donnees = []): void
     $donnees['messages'] = recupererMessages();
     extract($donnees);
     require __DIR__ . '/../views/' . $vue . '.php';
+}
+
+function url(string $route = '/'): string
+{
+    chargerEnvironnement();
+    return rtrim($_ENV['BASE_URL'] ?? '', '/') . $route;
 }

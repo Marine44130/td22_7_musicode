@@ -16,7 +16,7 @@ function utilisateurConnecte(): ?array
 
 function rediriger(string $route): never
 {
-    header('Location: ' . url($route)); 
+    header('Location: ' . url($route));
     exit;
 }
 
@@ -49,6 +49,16 @@ function echapper(?string $valeur): string
     return htmlspecialchars($valeur ?? '', ENT_QUOTES, 'UTF-8');
 }
 
+function e(?string $valeur): string
+{
+    return echapper($valeur);
+}
+
+function t(string $texte): string
+{
+    return $texte;
+}
+
 function lireEntier(array $source, string $cle, int $min = 1, ?int $max = null): ?int
 {
     $options = ['min_range' => $min];
@@ -75,5 +85,5 @@ function afficherVue(string $vue, array $donnees = []): void
 function url(string $route = '/'): string
 {
     chargerEnvironnement();
-    return rtrim($_ENV['BASE_URL'] ?? '', '/') . $route;
+    return rtrim($_ENV['BASE_URL'] ?? '', '/') . '/' . ltrim($route, '/');
 }

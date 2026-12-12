@@ -62,7 +62,7 @@
                     </div>
                     <button type="button" class="w-full cursor-pointer rounded-lg bg-linear-to-r from-sky-400 to-indigo-400 py-2 text-[15.5px] leading-6 font-medium text-white hover:brightness-105">Se connecter</button>
                 </form>
-                <p class="text-[13.9px] text-slate-500">Pas encore de compte ? <a href="../views/inscription.php" class="text-sky-600 hover:underline">Créer un compte</a>.</p>
+                <p class="text-[13.9px] text-slate-500">Pas encore de compte ? <a href="<?= url('inscription') ?>" class="text-sky-600 hover:underline">Créer un compte</a>.</p>
             </section>
         </div>
     </section>

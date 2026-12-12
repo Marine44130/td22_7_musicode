@@ -18,7 +18,7 @@ chargerEnvironnement();
 // "/MusiCode" en local, "" en ligne : vient du .env
 $base = rtrim($_ENV['BASE_URL'] ?? '', '/');
 
-$uri    = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$uri    = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
 $path   = '/' . trim(substr($uri, strlen($base)), '/');
 $method = $_SERVER['REQUEST_METHOD'];
 

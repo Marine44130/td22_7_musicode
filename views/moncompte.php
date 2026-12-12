@@ -27,11 +27,11 @@
                         <span>Musicode</span>
                     </a>
                     <nav class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Navigation principale">
-                        <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="#" aria-current="page">Catalogue</a>
-                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Ma bibliothèque</a>
-                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Mon compte</a>
-                        <form method="post" action="#">
-                            <button type="button" class="cursor-pointer rounded-sm border border-slate-200 bg-white/60 px-3 py-1 text-[13.6px] leading-5 text-slate-800 shadow-sm hover:bg-white/85">Déconnexion</button>
+                        <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="<?= url('musics') ?>" aria-current="page">Catalogue</a>
+                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="<?= url('bibliotheque') ?>">Ma bibliothèque</a>
+                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="<?= url('mon-compte') ?>">Mon compte</a>
+                        <form method="post" action="<?= url('deconnexion') ?>">
+                            <button type="submit" class="cursor-pointer rounded-sm border border-slate-200 bg-white/60 px-3 py-1 text-[13.6px] leading-5 text-slate-800 shadow-sm hover:bg-white/85">Déconnexion</button>
                         </form>
                     </nav>
                 </div>

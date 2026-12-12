@@ -19,10 +19,9 @@ function modifierMonCompte(): void
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pseudo = trim($_POST['pseudo'] ?? '');
-        $email = trim($_POST['email'] ?? '');
-        $mdpActuel = $_POST['mdp_actuel'] ?? '';
+        $email = isset($_POST['email']) ? trim($_POST['email']) : $compte['Email'];
         $nouveauMdp = $_POST['nouveau_mdp'] ?? '';
-        $confirmation = $_POST['mdp_confirmation'] ?? $nouveauMdp;
+        $confirmation = $_POST['mdp_confirmation'] ?? '';
 
         if (!longueurValide($pseudo, 50)) {
             $erreurs[] = "Le nom d'affichage est obligatoire (50 caractères maximum).";
@@ -32,7 +31,7 @@ function modifierMonCompte(): void
         } elseif (emailUtiliseParAutre($email, $session['id'])) {
             $erreurs[] = 'Cette adresse email est déjà utilisée par un autre compte.';
         }
-        if (!password_verify($mdpActuel, $compte['Mdp'])) {
+        if (isset($_POST['mdp_actuel']) && !password_verify($_POST['mdp_actuel'], $compte['Mdp'])) {
             $erreurs[] = 'Le mot de passe actuel est incorrect.';
         }
         if ($nouveauMdp !== '' && mb_strlen($nouveauMdp) < 8) {

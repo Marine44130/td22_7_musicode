@@ -32,9 +32,9 @@
                         <span>Musicode</span>
                     </a>
                     <nav class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Navigation principale">
-                        <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="#" aria-current="page">Catalogue</a>
-                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Connexion</a>
-                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="#">Inscription</a>
+                        <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="<?= url('musics') ?>" aria-current="page">Catalogue</a>
+                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="<?= url('connexion') ?>">Connexion</a>
+                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="<?= url('inscription') ?>">Inscription</a>
                     </nav>
                 </div>
             </header>
@@ -52,6 +52,7 @@
                     <div class="flex flex-col gap-2">
                         <label for="demo-login-email" class="text-[13.6px] text-slate-700">Adresse e-mail</label>
                         <input type="email" id="demo-login-email" autocomplete="off"
+                         value="<?= htmlspecialchars($email, ENT_QUOTES, 'UTF-8') ?>"
                                class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
                     </div>
                     <div class="flex flex-col gap-2">

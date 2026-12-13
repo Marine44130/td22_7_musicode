@@ -1,132 +1,204 @@
-# URL sans compte 
-https://td22-7-musicode-2026.78-232-40-68.sslip.io/
+# Tests des URL – Musicode
 
-https://td22-7-musicode-2026.78-232-40-68.sslip.io/musics 
+Site testé : <https://td22-7-musicode-2026.78-232-40-68.sslip.io>
 
-https://td22-7-musicode-2026.78-232-40-68.sslip.io/musics/1
+Les captures sont dans le dossier [`captures-tests/`](captures-tests/), numérotées dans l'ordre des tests.
 
-![alt text](image-1.png)
+## Sommaire
 
+1. [Sans compte](#1-sans-compte)
+2. [Inscription](#2-inscription)
+3. [Déconnexion et connexion](#3-déconnexion-et-connexion)
+4. [Catalogue et bibliothèque](#4-catalogue-et-bibliothèque)
+5. [Ajout d'une musique au catalogue](#5-ajout-dune-musique-au-catalogue)
+6. [Mon compte](#6-mon-compte)
+7. [Plusieurs comptes](#7-plusieurs-comptes)
+8. [Accès interdits](#8-accès-interdits)
 
+---
 
-Test une music qui ne fonctionne pas 
-![alt text](image.png)
-https://td22-7-musicode-2026.78-232-40-68.sslip.io/musics/9999
-Test errot 404 Not Found
+## 1. Sans compte
 
-![alt text](image-2.png)
-https://td22-7-musicode-2026.78-232-40-68.sslip.io/404
-https://td22-7-musicode-2026.78-232-40-68.sslip.io/musics/abc
-Test de redirection lors d'une tentative  à une page sans compte tels que library 
+### 1.1 Accueil, catalogue et fiche d'une musique
 
-![alt text](image-3.png)
-https://td22-7-musicode-2026.78-232-40-68.sslip.io/library
+- <https://td22-7-musicode-2026.78-232-40-68.sslip.io/>
+- <https://td22-7-musicode-2026.78-232-40-68.sslip.io/musics>
+- <https://td22-7-musicode-2026.78-232-40-68.sslip.io/musics/1>
 
-Page d'enregistrement 
-![alt text](image-4.png)
+![Fiche d'une musique consultée sans compte](captures-tests/01-fiche-musique-sans-compte.png)
 
-https://td22-7-musicode-2026.78-232-40-68.sslip.io/register
+### 1.2 Musique qui n'existe pas
 
-réclame une bonne adresse
-![alt text](image-5.png)
+- <https://td22-7-musicode-2026.78-232-40-68.sslip.io/musics/9999>
 
-réclame un bon mot de passe 
-![alt text](image-6.png)
+Résultat : retour au catalogue avec le message « Cette musique n'existe pas ».
 
-réclame une addresse non utilisé 
+![Message « Cette musique n'existe pas »](captures-tests/02-musique-inexistante.png)
 
-![alt text](image-7.png)
+### 1.3 Erreur 404 (page introuvable)
 
-Vérifie les mots de passes :
-![alt text](image-8.png)
+- <https://td22-7-musicode-2026.78-232-40-68.sslip.io/404>
+- <https://td22-7-musicode-2026.78-232-40-68.sslip.io/musics/abc>
 
-Message de bienvenue 
+![Page 404](captures-tests/03-page-404.png)
 
-![alt text](image-9.png)
+### 1.4 Redirection vers la connexion pour une page réservée
 
-Le bouton de deconnexion ramène à la page de connexion et fait expiré la session 
+- <https://td22-7-musicode-2026.78-232-40-68.sslip.io/library>
 
-![alt text](image-10.png)
+Résultat : redirection vers la page de connexion.
 
-Vérification de la bonne saisie des identifiants 
-![alt text](image-11.png)
+![Redirection vers la connexion en accédant à /library sans compte](captures-tests/04-bibliotheque-sans-compte.png)
 
-Vérification du message de bienvenu 
+---
 
-![alt text](image-12.png)
+## 2. Inscription
 
-Redirection en cas de connexion des url suivantes 
+- <https://td22-7-musicode-2026.78-232-40-68.sslip.io/register>
 
-https://td22-7-musicode-2026.78-232-40-68.sslip.io/login
+### 2.1 Page d'inscription
 
-https://td22-7-musicode-2026.78-232-40-68.sslip.io/register
+![Page d'inscription](captures-tests/05-inscription.png)
 
-à l'adresse : 
+### 2.2 Adresse e-mail invalide
 
-https://td22-7-musicode-2026.78-232-40-68.sslip.io/library
+![Erreur : adresse e-mail invalide](captures-tests/06-inscription-email-invalide.png)
 
-![alt text](image-13.png)
+### 2.3 Mot de passe trop court
 
-page de catalogue 
+![Erreur : mot de passe invalide](captures-tests/07-inscription-mot-de-passe-invalide.png)
 
-https://td22-7-musicode-2026.78-232-40-68.sslip.io/musics
+### 2.4 Adresse e-mail déjà utilisée
 
-![alt text](image-14.png)
+![Erreur : adresse e-mail déjà utilisée](captures-tests/08-inscription-email-deja-utilise.png)
 
-Page de musics lors d'une connexion
-https://td22-7-musicode-2026.78-232-40-68.sslip.io/musics/4
+### 2.5 Mots de passe différents
 
-![alt text](image-15.png)
+![Erreur : les mots de passe ne correspondent pas](captures-tests/09-inscription-mots-de-passe-differents.png)
 
-ajouter à la bibliotheque via la fiche
+### 2.6 Inscription réussie : message de bienvenue
 
-![alt text](image-16.png)
+![Message de bienvenue après l'inscription](captures-tests/10-inscription-bienvenue.png)
 
-Ajouter à la bibliothéque à partir du catalogue 
-![alt text](image-17.png)
+---
 
-Mettre une note à une musique 
+## 3. Déconnexion et connexion
 
-![alt text](image-18.png)
+### 3.1 Déconnexion
 
-Retirer de la bibliotheque 
+Le bouton « Déconnexion » ramène à la page de connexion et ferme la session.
 
-![alt text](image-19.png)
+![Retour à la page de connexion après la déconnexion](captures-tests/11-deconnexion.png)
 
-AJouter une musique au catalogue 
+### 3.2 Identifiants incorrects
 
-https://td22-7-musicode-2026.78-232-40-68.sslip.io/musics/add
+![Erreur : e-mail ou mot de passe incorrect](captures-tests/12-connexion-identifiants-incorrects.png)
 
-![alt text](image-20.png)
+### 3.3 Connexion réussie : message de bienvenue
 
-redirige 
-https://td22-7-musicode-2026.78-232-40-68.sslip.io/musics/72
-![alt text](image-21.png)
+![Message de bienvenue après la connexion](captures-tests/13-connexion-bienvenue.png)
 
-Obligation de remplir les champs et d'avoir une durée valide 
+### 3.4 Redirection quand on est déjà connecté
 
-![alt text](image-22.png)
+Une fois connecté, ces URL :
 
-Information sur le compte 
+- <https://td22-7-musicode-2026.78-232-40-68.sslip.io/login>
+- <https://td22-7-musicode-2026.78-232-40-68.sslip.io/register>
 
-https://td22-7-musicode-2026.78-232-40-68.sslip.io/account
+redirigent vers <https://td22-7-musicode-2026.78-232-40-68.sslip.io/library>.
 
-![alt text](image-23.png)
+![Redirection vers la bibliothèque quand on est déjà connecté](captures-tests/14-redirection-si-connecte.png)
 
-si on met deux mots de passe différents : 
+---
 
-![alt text](image-24.png)
+## 4. Catalogue et bibliothèque
 
-changement de mot de passe 
+### 4.1 Catalogue
 
-![alt text](image-25.png)
+- <https://td22-7-musicode-2026.78-232-40-68.sslip.io/musics>
 
-Multi-comptes 
+![Catalogue des musiques](captures-tests/15-catalogue-connecte.png)
 
-![alt text](image-26.png)
+> ⚠️ Cette capture est identique à la précédente (bibliothèque vide) : à refaire sur la page du catalogue.
 
-Interdictions controlés à certaines url par exemple 
+### 4.2 Fiche d'une musique (connecté)
 
-![alt text](image-27.png)
+- <https://td22-7-musicode-2026.78-232-40-68.sslip.io/musics/4>
 
-![alt text](image-28.png)
+![Fiche d'une musique en étant connecté](captures-tests/16-fiche-musique-connecte.png)
+
+### 4.3 Ajouter à la bibliothèque depuis la fiche
+
+![Ajout à la bibliothèque depuis la fiche](captures-tests/17-ajout-bibliotheque-depuis-fiche.png)
+
+### 4.4 Ajouter à la bibliothèque depuis le catalogue
+
+![Ajout à la bibliothèque depuis le catalogue](captures-tests/18-ajout-bibliotheque-depuis-catalogue.png)
+
+### 4.5 Noter une musique (0 à 5)
+
+![Note enregistrée](captures-tests/19-noter-musique.png)
+
+### 4.6 Retirer de la bibliothèque
+
+![Musique retirée de la bibliothèque](captures-tests/20-retirer-de-la-bibliotheque.png)
+
+---
+
+## 5. Ajout d'une musique au catalogue
+
+- <https://td22-7-musicode-2026.78-232-40-68.sslip.io/musics/add>
+
+### 5.1 Formulaire d'ajout
+
+![Formulaire d'ajout d'une musique](captures-tests/21-ajout-musique-formulaire.png)
+
+### 5.2 Redirection vers la fiche de la nouvelle musique
+
+- <https://td22-7-musicode-2026.78-232-40-68.sslip.io/musics/72>
+
+![Fiche de la musique ajoutée](captures-tests/22-ajout-musique-redirection.png)
+
+### 5.3 Champs obligatoires et durée valide
+
+![Erreurs : champs obligatoires et durée invalide](captures-tests/23-ajout-musique-champs-obligatoires.png)
+
+---
+
+## 6. Mon compte
+
+- <https://td22-7-musicode-2026.78-232-40-68.sslip.io/account>
+
+### 6.1 Informations du compte
+
+![Page « Mon compte »](captures-tests/24-mon-compte.png)
+
+### 6.2 Mots de passe différents
+
+![Erreur : les nouveaux mots de passe ne correspondent pas](captures-tests/25-mon-compte-mots-de-passe-differents.png)
+
+### 6.3 Changement de mot de passe
+
+![Mot de passe modifié](captures-tests/26-changement-mot-de-passe.png)
+
+---
+
+## 7. Plusieurs comptes
+
+Deux utilisateurs connectés en même temps, chacun avec sa propre bibliothèque et ses propres notes.
+
+![Deux comptes connectés en même temps avec des bibliothèques différentes](captures-tests/27-multi-comptes.png)
+
+---
+
+## 8. Accès interdits
+
+Les fichiers internes du projet ne sont pas accessibles directement (erreur 403 Forbidden).
+
+- <https://td22-7-musicode-2026.78-232-40-68.sslip.io/config/routes.php>
+
+![Accès interdit à config/routes.php](captures-tests/28-acces-interdit-config.png)
+
+- <https://td22-7-musicode-2026.78-232-40-68.sslip.io/views/catalogue.php>
+
+![Accès interdit à views/catalogue.php](captures-tests/29-acces-interdit-views.png)

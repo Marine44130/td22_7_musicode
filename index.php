@@ -4,7 +4,7 @@ session_start();
 require __DIR__ . '/vendor/autoload.php';
 
 
-// Contrôleurs (fonctions uniquement)
+
 require_once __DIR__ . '/controllers/helpers.php';
 require_once __DIR__ . '/controllers/MusiqueController.php';
 require_once __DIR__ . '/controllers/LoginController.php';
@@ -15,7 +15,7 @@ require_once __DIR__ . '/controllers/CompteController.php';
 
 chargerEnvironnement();
 
-// "/MusiCode" en local, "" en ligne : vient du .env
+
 $base = rtrim($_ENV['BASE_URL'] ?? '', '/');
 
 $uri    = rawurldecode(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
@@ -31,7 +31,7 @@ foreach ($routes as $route => $fonction) {
     $regex = '#^' . preg_replace('#\{(\w+)\}#', '(?P<$1>\d+)', $routePath) . '$#';
 
     if (preg_match($regex, $path, $m)) {
-        // Paramètres nommés seulement (ex : id) passés à la fonction
+       
         $params = array_filter($m, 'is_string', ARRAY_FILTER_USE_KEY);
         $fonction(...array_map('intval', array_values($params)));
         exit;

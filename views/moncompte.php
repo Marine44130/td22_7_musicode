@@ -74,6 +74,7 @@
                         <div class="flex flex-col gap-2">
                             <label for="demo-acc-pw2" class="text-[13.6px] text-slate-700">Confirmation</label>
                             <input type="password" id="demo-acc-pw2" name="mdp_confirmation" minlength="8" autocomplete="new-password"
+                                    value="<?= htmlspecialchars($mdp_confirmation, ENT_QUOTES, 'UTF-8') ?>"
                                    class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
                         </div>
                     </div>

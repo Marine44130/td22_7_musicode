@@ -75,5 +75,5 @@ function afficherVue(string $vue, array $donnees = []): void
 function url(string $route = '/'): string
 {
     chargerEnvironnement();
-    return rtrim($_ENV['BASE_URL'] ?? '', '/') . $route;
+    return rtrim($_ENV['BASE_URL'] ?? '', '/') . '/' . ltrim($route, '/');
 }

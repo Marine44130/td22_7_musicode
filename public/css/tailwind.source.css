@@ -1,0 +1,9 @@
+/* Source Tailwind : génère public/css/tailwind.css (aucun JavaScript côté navigateur).
+   Après une modification des classes dans views/, relancer :
+   npx --yes @tailwindcss/cli@4.1.11 -i public/css/tailwind.source.css -o public/css/tailwind.css --minify */
+@import "tailwindcss" source(none);
+@source "../../views";
+
+@theme {
+    --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}

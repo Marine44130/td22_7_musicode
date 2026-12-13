@@ -4,23 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Mon catalogue</title>
-    <link rel="icon" href="../public/img/logo.svg" type="image/svg+xml">
+    <link rel="icon" href="<?= url('/public/img/logo.svg') ?>" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
-    <style type="text/tailwindcss">
-        @theme {
-            --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-        }
-    </style>
+    <link rel="stylesheet" href="<?= url('/public/css/tailwind.css') ?>">
 </head>
 <body class="flex min-h-screen flex-col bg-slate-50 font-sans text-sm text-slate-900 antialiased">
 
 <header class="bg-linear-to-r from-sky-300 to-indigo-400 py-4 drop-shadow-sm">
+    <?php foreach ($messages as $message): ?>
+        <p class="<?= $message['type'] === 'erreur' ? 'text-red-700' : 'text-green-700' ?>"><?= echapper($message['texte']) ?></p>
+    <?php endforeach; ?>
     <div class="mx-auto flex max-w-[1152px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4">
         <a class="inline-flex items-center gap-3 text-[22.7px] leading-8 font-semibold tracking-[0.6px] text-slate-800" href="<?= url('musics') ?>">
-            <img class="block size-10" src="../public/img/logo.svg" width="40" height="40" alt="">
+            <img class="block size-10" src="<?= url('/public/img/logo.svg') ?>" width="40" height="40" alt="">
             <span>Musicode</span>
         </a>
         <nav class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Navigation principale">
@@ -28,6 +26,12 @@
             <?php if ($utilisateur === null): ?>
                 <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="<?= url('connexion') ?>">Connexion</a>
                 <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="<?= url('inscription') ?>">Inscription</a>
+            <?php else: ?>
+                <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="<?= url('bibliotheque') ?>">Ma bibliothèque</a>
+                <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="<?= url('mon-compte') ?>">Mon compte</a>
+                <form method="post" action="<?= url('deconnexion') ?>">
+                    <button type="submit" class="cursor-pointer rounded-sm border border-slate-200 bg-white/60 px-3 py-1 text-[13.6px] leading-5 text-slate-800 shadow-sm hover:bg-white/85">Déconnexion</button>
+                </form>
             <?php endif; ?>
         </nav>
     </div>
@@ -52,18 +56,18 @@
     <?php else: ?>
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <?php foreach ($musiques as $musique): ?>
-                <?php $id = (int) $musique['id']; ?>
+                <?php $id = (int) $musique['IdMusic']; ?>
                 <article class="flex flex-col gap-2 rounded-2xl border border-slate-200 bg-white p-5 shadow-md">
                     <h2 class="text-[19px] leading-7 font-semibold">
-                        <a class="text-slate-900 hover:text-sky-700" href="<?= url('musics/' . $id) ?>"><?= e($musique['titre']) ?></a>
+                        <a class="text-slate-900 hover:text-sky-700" href="<?= url('musics/' . $id) ?>"><?= echapper($musique['Titre']) ?></a>
                     </h2>
                     <p class="text-[13.6px] text-slate-500">
-                        <?= e($musique['auteur']) ?>
-                        <?php if (!empty($musique['album'])): ?>
-                            · Album : <?= e($musique['album']) ?>
+                        <?= echapper($musique['Auteur']) ?>
+                        <?php if (!empty($musique['Album'])): ?>
+                            · Album : <?= echapper($musique['Album']) ?>
                         <?php endif; ?>
                     </p>
-                    <p class="pt-2 text-xs text-slate-400">Durée : <?= e(formaterDuree((int) $musique['duree'])) ?></p>
+                    <p class="pt-2 text-xs text-slate-400">Durée : <?= echapper(formaterDuree((int) $musique['Duree'])) ?></p>
                     <div class="mt-auto flex items-center justify-between gap-2 pt-3">
                         <a href="<?= url('musics/' . $id) ?>" class="text-[13.7px] text-sky-600 hover:underline">Voir la fiche</a>
 

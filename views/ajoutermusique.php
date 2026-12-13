@@ -4,35 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title> Ajouter une musique</title>
-    <link rel="icon" href="../public/img/logo.svg" type="image/svg+xml">
+    <link rel="icon" href="<?= url('/public/img/logo.svg') ?>" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
-    <style type="text/tailwindcss">
-        @theme {
-            --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-        }
-    </style>
+    <link rel="stylesheet" href="<?= url('/public/css/tailwind.css') ?>">
 </head>
 <body class="flex min-h-screen flex-col bg-slate-50 font-sans text-sm text-slate-900 antialiased">
 
 <header>
+        <?php foreach ($messages as $message): ?>
+            <p class="<?= $message['type'] === 'erreur' ? 'text-red-700' : 'text-green-700' ?>"><?= echapper($message['texte']) ?></p>
+        <?php endforeach; ?>
         <section class="flex flex-col gap-4" id="header">
 
 
         <div class="overflow-hidden rounded-lg border border-dashed border-slate-300">
             <header class="bg-linear-to-r from-sky-300 to-indigo-400 py-4 drop-shadow-sm">
                 <div class="mx-auto flex max-w-[1152px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4">
-                    <a class="inline-flex items-center gap-3 text-[22.7px] leading-8 font-semibold tracking-[0.6px] text-slate-800" href="#">
-                        <img class="block size-10" src="../public/img/logo.svg" width="40" height="40" alt="">
+                    <a class="inline-flex items-center gap-3 text-[22.7px] leading-8 font-semibold tracking-[0.6px] text-slate-800" href="<?= url('musics') ?>">
+                        <img class="block size-10" src="<?= url('/public/img/logo.svg') ?>" width="40" height="40" alt="">
                         <span>Musicode</span>
                     </a>
                     <nav class="flex flex-wrap items-center gap-x-4 gap-y-2" aria-label="Navigation principale">
                         <a class="text-[13.6px] text-slate-800 underline underline-offset-4" href="<?= url('catalogue') ?>" aria-current="page">Catalogue</a>
-                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="<?= url('bibliothèque') ?>">Ma bibliothèque</a>
+                        <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="<?= url('bibliotheque') ?>">Ma bibliothèque</a>
                         <a class="text-[13.6px] text-slate-800 underline-offset-4 hover:underline" href="<?= url('compte') ?>">Mon compte</a>
-                        <form method="post" action="<?= url('déconnexion') ?>">
+                        <form method="post" action="<?= url('deconnexion') ?>">
                             <button type="submit" class="cursor-pointer rounded-sm border border-slate-200 bg-white/60 px-3 py-1 text-[13.6px] leading-5 text-slate-800 shadow-sm hover:bg-white/85">Déconnexion</button>
                         </form>
                     </nav>
@@ -54,45 +52,47 @@
                     <?php endforeach; ?>
                 </ul>
             </div>
+            <?php endif; ?>
 
         <div class="rounded-lg border border-dashed border-slate-300 p-6">
-            <form method="post" action="#" class="flex max-w-[768px] flex-col gap-6 pt-2">
+            <?php [$minutes, $secondes] = $duree !== '' ? array_pad(explode(':', $duree, 2), 2, '0') : ['3', '0']; ?>
+            <form method="post" action="<?= url('musics/ajouter') ?>" class="flex max-w-[768px] flex-col gap-6 pt-2">
                 <div class="flex flex-col gap-2">
                     <label for="demo-title" class="text-[13.6px] font-medium text-slate-700">Titre </label>
-                    <input type="text" id="demo-title"
-                           value="<?= e($titre) ?>
+                    <input type="text" id="demo-title" name="titre" required maxlength="100"
+                           value="<?= echapper($titre) ?>"
                            class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
                 </div>
                 <div class="flex flex-col gap-2">
                     <label for="demo-artist" class="text-[13.6px] font-medium text-slate-700">Artiste </label>
-                    <input type="text" id="demo-artist"
-                            value="<?= e($artiste) ?>"
+                    <input type="text" id="demo-artist" name="auteur" required maxlength="100"
+                            value="<?= echapper($auteur) ?>"
                            class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
                 </div>
                 <div class="flex flex-col gap-2">
                     <label for="demo-album" class="text-[13.6px] font-medium text-slate-700">Album </label>
-                    <input type="text" id="demo-album"
-                            value="<?= e($album) ?>"
+                    <input type="text" id="demo-album" name="album" maxlength="100"
+                            value="<?= echapper($album) ?>"
                            class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
                 </div>
                 <fieldset>
                     <legend class="mb-3 text-[13.6px] font-medium text-slate-700">Durée *</legend>
                     <div class="flex items-start gap-3">
                         <div class="flex w-24 flex-col gap-1">
-                            <input type="number" name="minutes" value="3" min="0" max="999" aria-label="Minutes"
+                            <input type="number" name="minutes" value="<?= echapper($minutes) ?>" min="0" max="999" aria-label="Minutes"
                                    class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
                             <span class="text-xs text-slate-400">Minutes</span>
                         </div>
                         <span class="pt-[7px] text-lg leading-7 text-slate-400" aria-hidden="true">:</span>
                         <div class="flex w-24 flex-col gap-1">
-                            <input type="number" name="seconds" value="0" min="0" max="59" aria-label="Secondes"
+                            <input type="number" name="seconds" value="<?= echapper($secondes) ?>" min="0" max="59" aria-label="Secondes"
                                    class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-base text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
                             <span class="text-xs text-slate-400">Secondes</span>
                         </div>
                     </div>
                 </fieldset>
                 <div class="pt-4">
-                    <button type="button" class="cursor-pointer rounded-lg bg-sky-600 px-5 py-2 text-[15.3px] leading-6 text-white shadow-sm hover:bg-sky-700">Enregistrer la musique</button>
+                    <button type="submit" class="cursor-pointer rounded-lg bg-sky-600 px-5 py-2 text-[15.3px] leading-6 text-white shadow-sm hover:bg-sky-700">Enregistrer la musique</button>
                 </div>
             </form>
         </div>

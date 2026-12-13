@@ -57,7 +57,10 @@ function ajouterMusiqueCatalogue(): void
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $titre = trim($_POST['titre'] ?? '');
         $auteur = trim($_POST['auteur'] ?? '');
-        $duree = trim($_POST['duree'] ?? '');
+        // Le formulaire envoie minutes + secondes : on reconstruit "m:ss" pour lireDuree()
+        $duree = isset($_POST['minutes'])
+            ? trim($_POST['minutes']) . ':' . str_pad(trim($_POST['seconds'] ?? '0'), 2, '0', STR_PAD_LEFT)
+            : trim($_POST['duree'] ?? '');
         $album = trim($_POST['album'] ?? '');
         $secondes = lireDuree($duree);
 

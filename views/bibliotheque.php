@@ -8,16 +8,14 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
-    <style type="text/tailwindcss">
-        @theme {
-            --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-        }
-    </style>
+    <link rel="stylesheet" href="<?= url('/public/css/tailwind.css') ?>">
 </head>
 <body class="flex min-h-screen flex-col bg-slate-50 font-sans text-sm text-slate-900 antialiased">
 
 <header class="bg-linear-to-r from-sky-300 to-indigo-400 py-4 drop-shadow-sm">
+    <?php foreach ($messages as $message): ?>
+        <p class="<?= $message['type'] === 'erreur' ? 'text-red-700' : 'text-green-700' ?>"><?= echapper($message['texte']) ?></p>
+    <?php endforeach; ?>
     <div class="mx-auto flex max-w-[1152px] flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4">
         <a class="inline-flex items-center gap-3 text-[22.7px] leading-8 font-semibold tracking-[0.6px] text-slate-800" href="<?= url('/musics') ?>">
             <img class="block size-10" src="<?= url('/public/img/logo.svg') ?>" width="40" height="40" alt="">
@@ -54,26 +52,28 @@
                     <article class="flex flex-col gap-1 rounded-2xl border border-slate-200 bg-white p-6 shadow-md">
                         <h2 class="text-[19px] leading-7 font-semibold">
                             <a class="text-slate-900 hover:text-sky-700" href="<?= url('/musics/' . (int) $musique['IdMusic']) ?>">
-                                <?= e($musique['Titre']) ?>
+                                <?= echapper($musique['Titre']) ?>
                             </a>
                         </h2>
                         <p class="text-[13.6px] text-slate-500">
-                            <?= e($musique['Auteur']) ?>
+                            <?= echapper($musique['Auteur']) ?>
                             <?php if (!empty($musique['Album'])): ?>
-                                · Album : <?= e($musique['Album']) ?>
+                                · Album : <?= echapper($musique['Album']) ?>
                             <?php endif; ?>
                         </p>
-                        <p class="pt-2 text-xs text-slate-400">Durée : <?= e(formaterDuree((int) $musique['Duree'])) ?></p>
+                        <p class="pt-2 text-xs text-slate-400">Durée : <?= echapper(formaterDuree((int) $musique['Duree'])) ?></p>
 
-                        <form method="post" action="<?= url('/library/' . (int) $musique['IdMusic'] . '/rate') ?>" class="flex flex-wrap items-center gap-3 pt-3">
+                        <form method="post" action="<?= url('/library/rate') ?>" class="flex flex-wrap items-center gap-3 pt-3">
+                            <input type="hidden" name="music_id" value="<?= (int) $musique['IdMusic'] ?>">
                             <label for="note-<?= (int) $musique['IdMusic'] ?>" class="text-[13.6px] text-slate-600">Note</label>
-                            <input type="number" id="note-<?= (int) $musique['IdMusic'] ?>" name="note" min="0" max="5" step="1" required
+                            <input type="number" id="note-<?= (int) $musique['IdMusic'] ?>" name="rating" min="0" max="5" step="1" required
                                    value="<?= $musique['Note'] !== null ? (int) $musique['Note'] : '' ?>"
                                    class="w-16 rounded-lg border border-slate-300 bg-white px-2 py-1 text-center text-base leading-6 text-slate-900">
                             <button type="submit" class="cursor-pointer rounded-lg border border-purple-200 bg-purple-100 px-3 py-1 text-[13.7px] leading-5 text-purple-700 hover:brightness-95">Mettre à jour</button>
                         </form>
 
-                        <form method="post" action="<?= url('/library/' . (int) $musique['IdMusic'] . '/remove') ?>" class="pt-3">
+                        <form method="post" action="<?= url('/library/remove') ?>" class="pt-3">
+                            <input type="hidden" name="music_id" value="<?= (int) $musique['IdMusic'] ?>">
                             <button type="submit" class="cursor-pointer rounded-lg border border-rose-200 bg-rose-100 px-3 py-1 text-[13.7px] leading-5 text-rose-700 hover:brightness-95">Retirer de ma bibliothèque</button>
                         </form>
                     </article>

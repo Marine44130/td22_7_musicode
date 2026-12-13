@@ -78,7 +78,7 @@
                                    class="h-[42px] w-full rounded-lg border border-slate-300 bg-white px-4 py-2 text-[15.4px] text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600">
                         </div>
                     </div>
-                    <button type="submit" class="w-full cursor-pointer rounded-lg bg-linear-to-r from-purple-400 to-pink-400 py-2 text-[15.5px] leading-6 font-medium text-white hover:brightness-105">Mettre à jour</button>
+                    <button type="submit" class="w-full cursor-pointer rounded-lg bg-linear-to-r from-purple-400 to-pink-400 py-2 text-[15.5px] leading-6 font-medium text-white hover:brightness-105" <?= htmlspecialchars(t("Mettre à jour"), ENT_QUOTES, 'UTF-8') ?>>Mettre à jour</button>
                 </form>
             </section>
         </div>

@@ -1,5 +1,5 @@
 <?php
-// "METHODE chemin" => fonction du contrôleur
+
 return [
     'GET /'                 => 'afficherCatalogue',
     'GET /musics'           => 'afficherCatalogue',
